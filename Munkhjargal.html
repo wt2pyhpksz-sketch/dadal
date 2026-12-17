@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Дадал</title>
+<meta name="claude:search" content="Монгол хэл дээрх өдөр тутмын дадал бүртгэгч апп. Дадал бүрийг нэг товшилтоор тэмдэглэхэд мандаж буй нар дээшилнэ. Санал болгох дадлууд, урам өгөх үгс, дараалсан өдөр (streak), 7 хоногийн гүйцэтгэл, 28 хоногийн календарь, амжилтын тэмдэгтэй. Цэнхэр тэнгэр, шар нартай, цайвар болон бараан горимтой habit tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14286B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FC;--card:#fff;--ink:#101827;--mute:#66708A;--line:#E3E8F4;--acc:#2F5BEA;--sun:#FFC53D;--on:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1226;--card:#151F38;--ink:#EEF2FF;--mute:#93A0BE;--line:#26324F;--acc:#7C97FF;--on:#0B1226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1226;--card:#151F38;--ink:#EEF2FF;--mute:#93A0BE;--line:#26324F;--acc:#7C97FF;--on:#0B1226;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:480px;margin:0 auto;padding:0 18px 120px}
+.hero{position:relative;height:230px;margin:0 -18px 16px;overflow:hidden;border-radius:0 0 30px 30px;background:#14286B}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hx{position:absolute;left:20px;top:22px;color:#fff;text-shadow:0 1px 8px rgba(10,20,70,.35)}
+.hx small{font-size:15px;font-weight:700;opacity:.92}
+.hx b{display:block;font-size:54px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin-top:2px}
+.hx span{font-size:13px;font-weight:700;opacity:.9}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;font-weight:700;font-size:15px;line-height:1.45}
+.q{font-size:13px;color:var(--mute);font-weight:500;margin:0 4px 18px;line-height:1.5;font-style:italic}
+h2.t{font-size:13px;color:var(--mute);font-weight:800;margin:20px 4px 10px}
+.h{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:10px;transition:background .3s}
+.h.dn{background:linear-gradient(90deg,var(--c2),var(--card) 70%)}
+.ic{font-size:26px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none}
+.nm{flex:1;min-width:0}.nm b{display:block;font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm span{font-size:13px;color:var(--mute);font-weight:600}
+.chk{width:54px;height:54px;border-radius:50%;border:3px solid var(--c);background:transparent;color:#fff;font-size:26px;font-weight:800;cursor:pointer;flex:none;transition:transform .15s,background .25s}
+.chk:active{transform:scale(.86)}.chk.on{background:var(--c);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 14px;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.chip:active{transform:scale(.95)}
+.empty{text-align:center;color:var(--mute);padding:24px 16px 8px;line-height:1.6;font-weight:600}
+.fab{position:fixed;right:max(18px,calc(50% - 222px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--sun);color:#3a2a00;font-size:34px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(255,170,0,.4)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:3}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:800 14px Manrope,system-ui,sans-serif;padding:16px 0;cursor:pointer}
+nav button.on{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.box h2{font-size:15px;margin:0 0 12px;font-weight:800}
+.big{font-size:44px;font-weight:800;letter-spacing:-1.5px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid i{aspect-ratio:1;border-radius:8px;background:var(--sun)}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.row{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.row:first-of-type{border-top:0}.row .nm span{display:block}
+.del{border:0;background:none;color:var(--mute);font:700 13px Manrope,system-ui,sans-serif;cursor:pointer;padding:6px}
+.del.sure{color:#D64545}
+.badges{display:flex;gap:10px}.bd{flex:1;text-align:center;padding:12px 4px;border-radius:14px;background:var(--bg);opacity:.45;font-size:13px;font-weight:700}
+.bd.on{opacity:1;background:var(--sun);color:#3a2a00}.bd b{display:block;font-size:22px}
+.sheet{position:fixed;inset:0;background:rgba(10,15,30,.55);display:none;align-items:flex-end;z-index:5}
+.sheet.show{display:flex}
+.panel{width:100%;max-width:480px;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.panel h2{margin:0 0 6px;font-size:20px}
+.panel label{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:14px 0 8px}
+.panel input{width:100%;font:600 16px Manrope,system-ui,sans-serif;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:var(--bg);font-size:22px;cursor:pointer}
+.pick button.on{border-color:var(--acc)}
+.pick.cols button{border-radius:50%;border:3px solid transparent}.pick.cols button.on{border-color:var(--ink)}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btns button{flex:1;padding:15px;border-radius:14px;border:0;font:800 16px Manrope,system-ui,sans-serif;cursor:pointer}
+.save{background:var(--acc);color:var(--on)}.cancel{background:var(--bg);color:var(--ink)}
+.err{color:#D64545;font-size:13px;font-weight:600;margin-top:8px;min-height:16px}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:6;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button class="fab" id="fab" aria-label="Дадал нэмэх">+</button>
+<nav><button id="t-today" class="on">Өнөөдөр</button><button id="t-stats">Статистик</button></nav>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><div class="panel">
+<h2>Шинэ дадал</h2>
+<label for="name">Нэр</label><input id="name" maxlength="30" placeholder="Жишээ нь: Ус уух">
+<div class="err" id="err"></div>
+<label>Икон</label><div class="pick" id="icons"></div>
+<label>Өнгө</label><div class="pick cols" id="cols"></div>
+<div class="btns"><button class="cancel" id="cancel">Болих</button><button class="save" id="save">Хадгалах</button></div>
+</div></div>
+<script>
+var ICONS=["💧","📖","🏃","🧘","🥗","😴","✍️","🎸","💊","🧹","🚶","🙏"];
+var COLS=["#2F5BEA","#F59E0B","#1FA774","#E8625A","#8B5CF6"];
+var SUG=[["Ус уух","💧",0],["Ном унших","📖",1],["Өглөөний дасгал","🏃",2],["Бясалгал","🧘",4],["Эрт унтах","😴",0],["Өдрийн тэмдэглэл","✍️",3],["10 мянган алхам","🚶",2],["Талархал бичих","🙏",1],["Жимс хүнс идэх","🥗",2],["Гар утсаа хойш тавих","📵",3],["Шинэ үг цээжлэх","🔤",4],["Өрөө цэвэрлэх","🧹",1]];
+var QUOTES=["Жижиг алхам өдөр бүр — том зам болно.","Дуслаар далай бүрдэнэ.","Өнөөдрийн чи маргаашийн чинийхээ суурийг тавьж байна.","Төгс байх шаардлагагүй, тасалдуулахгүй байхад л хангалттай.","Өчигдөр алдсан бол өнөөдөр дахин эхэл.","Хүчтэй нь биш, тогтвортой нь ялдаг.","Өдөр бүр нэг хувиар сайжир.","Дадал бол өөрийнхөө өмнө өгсөн амлалт.","Эхлэх нь хамгийн хэцүү. Эхэлчихсэн бол хагас нь хийгдсэн.","Нар өдөр бүр мандахдаа тасардаггүй. Чи ч бас тэгж чадна."];
+var MILE={3:"3 өдөр дараалсан! Дадал болж эхэллээ 🔥",7:"7 өдөр — долоо хоног бүтэн! 🏅",14:"14 хоног! Чи зогсохгүй байна 💪",30:"30 өдөр! Энэ бол амьдралын хэв маяг 🏆",100:"100 өдөр! Домог 👑"};
+var PRAISE=["Гоё байна!","Сайн ажиллалаа!","Үргэлжлүүл!","Чи чадна! 💪","Нэг алхам урагш! ☀️"];
+var days=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"];
+var tab="today",icon=ICONS[0],col=COLS[0],sure=null,habits=[],tt;
+try{habits=JSON.parse(localStorage.getItem("dadal")||"[]")}catch(e){habits=[]}
+function save(){try{localStorage.setItem("dadal",JSON.stringify(habits))}catch(e){}}
+function key(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function ago(n){var d=new Date();d.setDate(d.getDate()-n);return d}
+function streak(h){var n=0,i=h.done[key(ago(0))]?0:1;while(h.done[key(ago(i))]){n++;i++}return n}
+function best(h){var ks=Object.keys(h.done).sort(),b=0,c=0,p=null;ks.forEach(function(k){var d=new Date(k+"T00:00:00");if(p&&Math.round((d-p)/864e5)===1)c++;else c=1;if(c>b)b=c;p=d});return b}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function toast(s){var t=document.getElementById("toast");t.textContent=s;t.className="toast show";clearTimeout(tt);tt=setTimeout(function(){t.className="toast"},2600)}
+function msg(d,n){if(!n)return"Эхний дадлаа сонго. Жижиг эхлэл том өөрчлөлт болдог.";if(!d)return"Нар хөдлөхийг хүлээж байна. Нэг алхмаар эхэл!";if(d<n)return"Сайн байна! Нар дээшилж байна, үлдсэн "+(n-d)+" дадал чинь хүлээж байна.";return"Өнөөдөр төгс өдөр боллоо! Нар бүрэн мандлаа ☀️"}
+function render(){
+ var el=document.getElementById("app"),t=key(ago(0)),h="",i,j;
+ document.getElementById("fab").style.display=tab==="today"?"block":"none";
+ document.getElementById("t-today").className=tab==="today"?"on":"";
+ document.getElementById("t-stats").className=tab==="stats"?"on":"";
+ if(tab==="today"){
+  var d=new Date(),n=habits.length,dn=habits.filter(function(x){return x.done[t]}).length,p=n?dn/n:0,hr=d.getHours();
+  var gr=hr<12?"Өглөөний мэнд":hr<18?"Өдрийн мэнд":"Оройн мэнд";
+  h+="<div class='hero'><svg viewBox='0 0 400 230' preserveAspectRatio='xMidYMax slice' aria-hidden='true'><defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#14286B'/><stop offset='.6' stop-color='#3B63E0'/><stop offset='1' stop-color='#F4A9A0'/></linearGradient><radialGradient id='gl'><stop offset='0' stop-color='#FFC53D' stop-opacity='.6'/><stop offset='1' stop-color='#FFC53D' stop-opacity='0'/></radialGradient></defs><rect width='400' height='230' fill='url(#sk)'/><g class='sun' style='transform:translateY("+(70-p*135)+"px)'><circle cx='300' cy='150' r='72' fill='url(#gl)'/><circle cx='300' cy='150' r='30' fill='#FFC53D'/></g><path d='M0 190 C60 165 120 170 190 188 C250 202 330 172 400 185 L400 230 L0 230Z' fill='#1B2F78'/><path d='M0 212 C80 194 160 207 240 206 C310 205 360 198 400 208 L400 230 L0 230Z' fill='#101C52'/></svg><div class='hx'><small>"+gr+"</small><b>"+dn+"/"+n+"</b><span>"+(d.getMonth()+1)+"-р сарын "+d.getDate()+" · "+days[d.getDay()]+"</span></div></div>";
+  h+="<div class='msg'>"+msg(dn,n)+"</div>";
+  h+="<p class='q'>“"+QUOTES[Math.floor(d/864e5)%QUOTES.length]+"”</p>";
+  if(!n)h+="<div class='empty'>Доорх санал болгох дадлаас сонгоод эхлээрэй, эсвэл <b>+</b> дарж өөрийнхөө дадлыг нэм.</div>";
+  habits.forEach(function(x){var s=streak(x),on=x.done[t];
+   h+="<div class='h"+(on?" dn":"")+"' style='--c2:"+x.color+"33'><div class='ic' style='background:"+x.color+"26'>"+x.icon+"</div><div class='nm'><b>"+esc(x.name)+"</b><span>"+(s?"🔥 "+s+" өдөр дараалсан":"Өнөөдөр эхэл")+"</span></div><button class='chk"+(on?" on":"")+"' style='--c:"+x.color+"' data-id='"+x.id+"' aria-label='Тэмдэглэх'>"+(on?"✓":"")+"</button></div>"});
+  var have={};habits.forEach(function(x){have[x.name]=1});
+  var left=SUG.filter(function(s){return!have[s[0]]});
+  if(left.length){h+="<h2 class='t'>Санал болгох дадлууд</h2><div class='chips'>";left.forEach(function(s){h+="<button class='chip' data-sug='"+SUG.indexOf(s)+"'>"+s[1]+" "+s[0]+"</button>"});h+="</div>"}
+ }else{
+  h+="<h1 style='font-size:28px;font-weight:800;margin:22px 0 2px'>Статистик</h1><p style='color:var(--mute);font-weight:600;margin:0 0 18px;font-size:14px'>Сүүлийн 7 ба 28 хоног</p>";
+  if(!habits.length){h+="<div class='empty'>Статистик харахын тулд эхлээд дадал нэмнэ үү.</div>"}
+  else{
+   var tot=0,mb=0;for(i=0;i<7;i++)habits.forEach(function(x){if(x.done[key(ago(i))])tot++});
+   habits.forEach(function(x){mb=Math.max(mb,best(x))});
+   var wp=Math.round(tot/(habits.length*7)*100);
+   h+="<div class='box'><h2>7 хоногийн гүйцэтгэл</h2><div class='big'>"+wp+"%</div></div>";
+   h+="<div class='box'><h2>Сүүлийн 28 хоног</h2><div class='grid'>";
+   for(i=27;i>=0;i--){var c=0;habits.forEach(function(x){if(x.done[key(ago(i))])c++});var o=c/habits.length;h+="<i style='opacity:"+(o?(0.3+o*0.7).toFixed(2):0.12)+"'></i>"}
+   h+="</div></div><div class='box'><h2>Амжилтын тэмдэг</h2><div class='badges'>";
+   [7,30,100].forEach(function(k){h+="<div class='bd"+(mb>=k?" on":"")+"'><b>"+k+"</b>өдөр</div>"});
+   h+="</div></div><div class='box'><h2>Дадал бүр</h2>";
+   habits.forEach(function(x){var dots="";for(j=6;j>=0;j--)dots+="<i style='"+(x.done[key(ago(j))]?"background:"+x.color:"")+"'></i>";
+    h+="<div class='row'><div class='nm'><b>"+x.icon+" "+esc(x.name)+"</b><span>Одоо "+streak(x)+" · Хамгийн урт "+best(x)+" өдөр</span><div class='dots'>"+dots+"</div></div><button class='del"+(sure===x.id?" sure":"")+"' data-del='"+x.id+"'>"+(sure===x.id?"Үнэхээр устгах?":"Устгах")+"</button></div>"});
+   h+="</div>";
+  }
+ }
+ el.innerHTML=h;
+}
+document.getElementById("app").addEventListener("click",function(e){
+ var b=e.target.closest("[data-id]"),dl=e.target.closest("[data-del]"),sg=e.target.closest("[data-sug]"),t=key(ago(0));
+ if(b){var x=habits.find(function(v){return v.id==b.dataset.id});
+  if(x.done[t])delete x.done[t];
+  else{x.done[t]=1;var s=streak(x),all=habits.every(function(v){return v.done[t]});
+   toast(all?"Өнөөдрийн бүх дадал биелэв! ☀️":MILE[s]||PRAISE[Math.floor(Math.random()*PRAISE.length)])}
+  save();render()}
+ if(sg){var s2=SUG[+sg.dataset.sug];habits.push({id:Date.now(),name:s2[0],icon:s2[1],color:COLS[s2[2]],done:{}});save();toast("Нэмлээ! Маргааш бус, өнөөдөр эхэл 🌱");render()}
+ if(dl){var id=+dl.dataset.del;if(sure===id){habits=habits.filter(function(v){return v.id!==id});sure=null;save()}else sure=id;render()}
+});
+document.getElementById("t-today").onclick=function(){tab="today";sure=null;render()};
+document.getElementById("t-stats").onclick=function(){tab="stats";sure=null;render()};
+function pick(id,arr,cur,fn,isCol){var el=document.getElementById(id);el.innerHTML="";arr.forEach(function(v){var b=document.createElement("button");b.textContent=isCol?"":v;if(isCol)b.style.background=v;if(v===cur)b.className="on";b.onclick=function(){fn(v);pick(id,arr,v,fn,isCol)};el.appendChild(b)})}
+function openSheet(){document.getElementById("name").value="";document.getElementById("err").textContent="";icon=ICONS[0];col=COLS[0];pick("icons",ICONS,icon,function(v){icon=v});pick("cols",COLS,col,function(v){col=v},true);document.getElementById("sheet").className="sheet show"}
+function closeSheet(){document.getElementById("sheet").className="sheet"}
+document.getElementById("fab").onclick=openSheet;
+document.getElementById("cancel").onclick=closeSheet;
+document.getElementById("save").onclick=function(){var n=document.getElementById("name").value.trim();if(!n){document.getElementById("err").textContent="Дадлын нэрийг бичнэ үү.";return}
+ habits.push({id:Date.now(),name:n,icon:icon,color:col,done:{}});save();closeSheet();render()};
+render();
+</script>
+</body>
+</html>
